@@ -68,7 +68,7 @@ try {
 | `ApiException` | Non-2xx status (`status`, `errorCode`, `errorMessage`, `responseBody`, `rawResponse`). |
 | `ResponseDecodingException` | A success response could not be decoded. |
 
-`errorCode` is the API's `error.code`, such as `rate_limited`, `product_limit` or `not_found` (`null` when the body has none).
+`errorCode` is the API's `error.code`, such as `api_limit`, `product_limit` or `not_found` (`null` when the body has none).
 
 All of them extend `PriceBell\Exception\PriceBellException`.
 

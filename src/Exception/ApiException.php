@@ -17,7 +17,7 @@ final class ApiException extends PriceBellException
         public readonly RawResponse $rawResponse,
         public readonly mixed $responseBody = null,
         public readonly ?string $errorMessage = null,
-        /** The API's error code (such as `rate_limited`), or null when the body has none. */
+        /** The API's error code (such as `api_limit`), or null when the body has none. */
         public readonly ?string $errorCode = null,
     ) {
         $this->status = $rawResponse->status;

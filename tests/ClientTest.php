@@ -294,14 +294,14 @@ final class ClientTest extends TestCase
     public function testNestedErrorMessage(): void
     {
         $http = new RecordingHttpClient();
-        $http->queue(RecordingHttpClient::json(['error' => ['code' => 'rate_limited', 'message' => 'No credits left']], 402));
+        $http->queue(RecordingHttpClient::json(['error' => ['code' => 'api_limit', 'message' => 'No credits left']], 402));
         $client = new Client('k', ['http_client' => $http]);
         try {
             $client->request('GET', '/account');
             self::fail('Expected an API error.');
         } catch (ApiException $error) {
             self::assertSame('No credits left', $error->errorMessage);
-            self::assertSame('rate_limited', $error->errorCode);
+            self::assertSame('api_limit', $error->errorCode);
         }
         $this->client->searchGoogleShopping(['query' => 'airpods pro 2']);
     }
